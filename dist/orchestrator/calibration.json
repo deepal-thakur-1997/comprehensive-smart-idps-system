@@ -1,0 +1,11 @@
+{
+  "ttl": {
+    "high": 1800,
+    "medium": 900,
+    "low": 600
+  },
+  "min_conf_drop": 0.6,
+  "high_conf_drop_ttl": 1800,
+  "low_conf_drop_ttl": 900,
+  "rfc1918_allow_threshold": 0.6
+}

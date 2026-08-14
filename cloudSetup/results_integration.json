@@ -1,0 +1,110 @@
+[
+  {
+    "scenario": "UDP flood",
+    "verdict": {
+      "action": "drop",
+      "ttl_seconds": 1800,
+      "confidence": 0.75,
+      "reason": "udp flood detected"
+    },
+    "heuristics": {
+      "severity": "high",
+      "hints": [
+        "udp_flood_candidate"
+      ],
+      "pkt_rate": 1600.0,
+      "syn_ratio": 0.0
+    },
+    "agent_status": 200,
+    "agent_stats": {
+      "drops": 3150838,
+      "passes": 1034,
+      "map_size": 6
+    }
+  },
+  {
+    "scenario": "SYN flood flip",
+    "verdict": {
+      "action": "drop",
+      "ttl_seconds": 900,
+      "confidence": 0.6,
+      "reason": "model uncertain"
+    },
+    "heuristics": {
+      "severity": "high",
+      "hints": [
+        "syn_flood_candidate",
+        "hoic_http_candidate"
+      ],
+      "pkt_rate": 1200.0,
+      "syn_ratio": 0.9
+    },
+    "agent_status": 200,
+    "agent_stats": {
+      "drops": 3150838,
+      "passes": 1034,
+      "map_size": 6
+    }
+  },
+  {
+    "scenario": "DNS amplification",
+    "verdict": {
+      "action": "drop",
+      "ttl_seconds": 1800,
+      "confidence": 0.8,
+      "reason": "dns amplification"
+    },
+    "heuristics": {
+      "severity": "high",
+      "hints": [
+        "dns_amp_candidate"
+      ],
+      "pkt_rate": 800.0,
+      "syn_ratio": 0.0
+    },
+    "agent_status": 200,
+    "agent_stats": {
+      "drops": 3150838,
+      "passes": 1034,
+      "map_size": 6
+    }
+  },
+  {
+    "scenario": "Slowloris",
+    "verdict": {
+      "action": "drop",
+      "ttl_seconds": 3600,
+      "confidence": 0.7,
+      "reason": "slowloris detected"
+    },
+    "heuristics": {
+      "severity": "high",
+      "hints": [
+        "slowloris_candidate"
+      ],
+      "pkt_rate": 20.0,
+      "syn_ratio": 0.0
+    },
+    "agent_status": 200,
+    "agent_stats": {
+      "drops": 3150900,
+      "passes": 1034,
+      "map_size": 6
+    }
+  },
+  {
+    "scenario": "RuleDistributor push",
+    "verdict": {
+      "action": "drop",
+      "ttl_seconds": 1800,
+      "confidence": 0.75,
+      "reason": "udp flood detected"
+    },
+    "agent_status": 200,
+    "agent_stats": {
+      "drops": 3150900,
+      "passes": 1034,
+      "map_size": 6
+    }
+  }
+]

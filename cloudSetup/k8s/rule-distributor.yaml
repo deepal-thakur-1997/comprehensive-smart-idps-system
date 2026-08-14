@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rule-distributor
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rule-distributor
+  template:
+    metadata:
+      labels:
+        app: rule-distributor
+    spec:
+      containers:
+      - name: distributor
+        image: python:3.11-slim
+        command: ["sh","-c","pip install aiokafka requests && python /app/rule_distributor.py"]
+        env:
+        - name: BOOTSTRAP_SERVERS
+          value: "my-cluster-kafka-bootstrap.kafka.svc:9092"
+        - name: RESP_TOPIC
+          value: "response-topic"
+        - name: AGENT_URLS
+          value: ""
+        - name: AGENT_TOKEN
+          value: ""
+        volumeMounts:
+        - name: script
+          mountPath: /app
+      volumes:
+      - name: script
+        configMap:
+          name: rule-distributor-script

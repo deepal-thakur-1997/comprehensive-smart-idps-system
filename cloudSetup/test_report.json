@@ -1,0 +1,323 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-03-20T03:48:45.108821+00:00",
+    "hostname": "ubuntu-m-2vcpu-16gb-lon1-01",
+    "os": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
+    "tailscale_ipv4": "",
+    "git_commit": "6e175cb923a976df44084128da2d1c7e14ba7340",
+    "kafka_nodeport": 9094
+  },
+  "orchestrator_integration": [
+    {
+      "scenario": "UDP flood",
+      "verdict": {
+        "action": "drop",
+        "ttl_seconds": 1800,
+        "confidence": 0.75,
+        "reason": "udp flood detected"
+      },
+      "heuristics": {
+        "severity": "high",
+        "hints": [
+          "udp_flood_candidate"
+        ],
+        "pkt_rate": 1600.0,
+        "syn_ratio": 0.0
+      },
+      "agent_status": 200,
+      "agent_stats": {
+        "drops": 3150838,
+        "passes": 1034,
+        "map_size": 6
+      }
+    },
+    {
+      "scenario": "SYN flood flip",
+      "verdict": {
+        "action": "drop",
+        "ttl_seconds": 900,
+        "confidence": 0.6,
+        "reason": "model uncertain"
+      },
+      "heuristics": {
+        "severity": "high",
+        "hints": [
+          "syn_flood_candidate",
+          "hoic_http_candidate"
+        ],
+        "pkt_rate": 1200.0,
+        "syn_ratio": 0.9
+      },
+      "agent_status": 200,
+      "agent_stats": {
+        "drops": 3150838,
+        "passes": 1034,
+        "map_size": 6
+      }
+    },
+    {
+      "scenario": "DNS amplification",
+      "verdict": {
+        "action": "drop",
+        "ttl_seconds": 1800,
+        "confidence": 0.8,
+        "reason": "dns amplification"
+      },
+      "heuristics": {
+        "severity": "high",
+        "hints": [
+          "dns_amp_candidate"
+        ],
+        "pkt_rate": 800.0,
+        "syn_ratio": 0.0
+      },
+      "agent_status": 200,
+      "agent_stats": {
+        "drops": 3150838,
+        "passes": 1034,
+        "map_size": 6
+      }
+    },
+    {
+      "scenario": "Slowloris",
+      "verdict": {
+        "action": "drop",
+        "ttl_seconds": 3600,
+        "confidence": 0.7,
+        "reason": "slowloris detected"
+      },
+      "heuristics": {
+        "severity": "high",
+        "hints": [
+          "slowloris_candidate"
+        ],
+        "pkt_rate": 20.0,
+        "syn_ratio": 0.0
+      },
+      "agent_status": 200,
+      "agent_stats": {
+        "drops": 3150900,
+        "passes": 1034,
+        "map_size": 6
+      }
+    },
+    {
+      "scenario": "RuleDistributor push",
+      "verdict": {
+        "action": "drop",
+        "ttl_seconds": 1800,
+        "confidence": 0.75,
+        "reason": "udp flood detected"
+      },
+      "agent_status": 200,
+      "agent_stats": {
+        "drops": 3150900,
+        "passes": 1034,
+        "map_size": 6
+      }
+    }
+  ],
+  "ids_tests": {
+    "tests": [
+      {
+        "name": "forced_class",
+        "input": {
+          "FORCE_CLASS": "DDOS attack-HOIC",
+          "FORCE_CONF": 0.99,
+          "features": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "class": "DDOS attack-HOIC",
+          "confidence": 0.99
+        },
+        "ok": true
+      },
+      {
+        "name": "benign_no_model",
+        "input": {
+          "features": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "class": "Benign",
+          "confidence": 1.0
+        },
+        "ok": true
+      },
+      {
+        "name": "scaler_exception",
+        "input": {
+          "features": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "class": "Benign",
+          "confidence": 1.0
+        },
+        "ok": true
+      }
+    ],
+    "summary": {
+      "passed": true,
+      "total": 3,
+      "passed_count": 3
+    }
+  }
+}

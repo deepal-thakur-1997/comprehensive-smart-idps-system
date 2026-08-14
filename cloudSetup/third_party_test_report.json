@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "agent_pre": {
+      "drops": 9564874,
+      "passes": 1164,
+      "map_size": 2
+    },
+    "host_ip": "46.101.78.206",
+    "start_ts": 1773987333.4954507,
+    "end_ts": 1773992048.8209527
+  },
+  "scenarios": [
+    {
+      "name": "wrk_http",
+      "command": "wrk -t4 -c200 -d5s http://127.0.0.1:8080/stats",
+      "start_ts": 1773987333.4961612,
+      "end_ts": 1773987339.046065,
+      "duration_sec": 5.55,
+      "pre_stats": {
+        "drops": 9564874,
+        "passes": 1164,
+        "map_size": 2
+      },
+      "post_stats": {
+        "drops": 9796466,
+        "passes": 1164,
+        "map_size": 2
+      },
+      "delta_drops": 231592,
+      "delta_passes": 0,
+      "map_size_change": 0,
+      "time_to_counter_sec": 5.049,
+      "tool_output_tail": [
+        "Running 5s test @ http://127.0.0.1:8080/stats",
+        "  4 threads and 200 connections"
+      ]
+    },
+    {
+      "name": "ab_http",
+      "command": "ab -n 5000 -c 200 http://127.0.0.1:8080/stats",
+      "start_ts": 1773987339.0473855,
+      "end_ts": 1773987340.0711002,
+      "duration_sec": 1.024,
+      "pre_stats": {
+        "drops": 9796466,
+        "passes": 1164,
+        "map_size": 2
+      },
+      "post_stats": {
+        "drops": 9846907,
+        "passes": 1164,
+        "map_size": 2
+      },
+      "delta_drops": 50441,
+      "delta_passes": 0,
+      "map_size_change": 0,
+      "time_to_counter_sec": 0.523,
+      "tool_output_tail": [
+        "This is ApacheBench, Version 2.3 <$Revision: 1903618 $>",
+        "Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/",
+        "Licensed to The Apache Software Foundation, http://www.apache.org/"
+      ]
+    },
+    {
+      "name": "slowloris_http",
+      "command": "slowhttptest -c 200 -l 8 -r 50 -u http://127.0.0.1:8080/ -p 3",
+      "start_ts": 1773987340.0726955,
+      "end_ts": 1773987349.0857794,
+      "duration_sec": 9.013,
+      "pre_stats": {
+        "drops": 9846907,
+        "passes": 1164,
+        "map_size": 2
+      },
+      "post_stats": {
+        "drops": 9848116,
+        "passes": 1164,
+        "map_size": 2
+      },
+      "delta_drops": 1209,
+      "delta_passes": 0,
+      "map_size_change": 0,
+      "time_to_counter_sec": 9.013,
+      "tool_output_tail": [
+        "Fri Mar 20 06:15:40 2026:\u001b[H\u001b[2JFri Mar 20 06:15:40 2026:"
+      ]
+    },
+    {
+      "name": "nping_udp",
+      "command": "nping --udp -c 5000 --rate 1000 -p 9999 46.101.78.206",
+      "start_ts": 1773987349.0873382,
+      "end_ts": 1773992039.6342537,
+      "duration_sec": 4690.547,
+      "pre_stats": {
+        "drops": 9848116,
+        "passes": 1164,
+        "map_size": 2
+      },
+      "post_stats": {
+        "drops": 10017244,
+        "passes": 1256,
+        "map_size": 3
+      },
+      "delta_drops": 169128,
+      "delta_passes": 92,
+      "map_size_change": 1,
+      "time_to_counter_sec": 0.009,
+      "tool_output_tail": [
+        "RCVD (4331.0975s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=15700 iplen=56 ]",
+        "SENT (4331.0985s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4331.0985s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=15701 iplen=56 ]",
+        "SENT (4331.0995s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4331.0995s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=15702 iplen=56 ]",
+        "SENT (4331.1005s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4331.1005s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=15703 iplen=56 ]",
+        "SENT (4331.1015s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4331.1015s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=15704 iplen=56 ]",
+        "SENT (4331.1025s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4331.1025s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=15705 iplen=56 ]",
+        "SENT (4331.1035s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4331.1035s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=15706 iplen=56 ]",
+        "SENT (4371.1616s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1620s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28480 iplen=56 ]",
+        "SENT (4371.1626s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1627s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28481 iplen=56 ]",
+        "SENT (4371.1637s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1637s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28482 iplen=56 ]",
+        "SENT (4371.1647s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1647s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28483 iplen=56 ]",
+        "SENT (4371.1657s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1657s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28484 iplen=56 ]",
+        "SENT (4371.1667s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1668s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28485 iplen=56 ]",
+        "SENT (4371.1677s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1678s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28486 iplen=56 ]",
+        "SENT (4371.1688s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1688s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28487 iplen=56 ]",
+        "SENT (4371.1698s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1698s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28488 iplen=56 ]",
+        "SENT (4371.1708s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1708s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28489 iplen=56 ]",
+        "SENT (4371.1718s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1718s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28490 iplen=56 ]",
+        "SENT (4371.1728s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1728s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28491 iplen=56 ]",
+        "SENT (4371.1738s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1738s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28492 iplen=56 ]",
+        "SENT (4371.1748s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1749s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28493 iplen=56 ]",
+        "SENT (4371.1758s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1759s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28494 iplen=56 ]",
+        "SENT (4371.1769s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1769s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28495 iplen=56 ]",
+        "SENT (4371.1779s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1779s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28496 iplen=56 ]",
+        "SENT (4371.1789s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 ",
+        "RCVD (4371.1789s) ICMP [46.101.78.206 > 46.101.78.206 Port unreachable (type=3/code=3) ] IP [ttl=64 id=28497 iplen=56 ]",
+        "SENT (4371.1799s) UDP 46.101.78.206:53 > 46.101.78.206:9999 ttl=64 id=33556 iplen=28 "
+      ]
+    },
+    {
+      "name": "iperf3_local",
+      "command": "bash -lc \"(iperf3 -s >/tmp/iperf3.log 2>&1 &) ; sleep 1 ; iperf3 -c 127.0.0.1 -t 5 ; pkill -f 'iperf3 -s' || true\"",
+      "start_ts": 1773992039.636074,
+      "end_ts": 1773992046.1637685,
+      "duration_sec": 6.528,
+      "pre_stats": {
+        "drops": 10017244,
+        "passes": 1256,
+        "map_size": 3
+      },
+      "post_stats": {
+        "drops": 10066891,
+        "passes": 1256,
+        "map_size": 3
+      },
+      "delta_drops": 49647,
+      "delta_passes": 0,
+      "map_size_change": 0,
+      "time_to_counter_sec": 6.026,
+      "tool_output_tail": [
+        "Connecting to host 127.0.0.1, port 5201",
+        "[  5] local 127.0.0.1 port 49968 connected to 127.0.0.1 port 5201"
+      ]
+    },
+    {
+      "name": "tcpreplay_udp",
+      "command": "bash -lc \"(tcpdump -i eth0 udp port 9999 -w /tmp/udp_hping.pcap -c 1000 >/dev/null 2>&1 &) ; sleep 0.5 ; nping --udp -c 1000 --rate 1000 -p 9999 46.101.78.206 >/dev/null 2>&1 ; sleep 0.5 ; tcpreplay --intf1=eth0 /tmp/udp_hping.pcap\"",
+      "start_ts": 1773992046.1651843,
+      "end_ts": 1773992048.8201878,
+      "duration_sec": 2.655,
+      "pre_stats": {
+        "drops": 10066891,
+        "passes": 1256,
+        "map_size": 3
+      },
+      "post_stats": {
+        "drops": 10068966,
+        "passes": 1256,
+        "map_size": 3
+      },
+      "delta_drops": 2075,
+      "delta_passes": 0,
+      "map_size_change": 0,
+      "time_to_counter_sec": 2.154,
+      "tool_output_tail": [
+        "",
+        "Failed: From replay.c:replay_file() line 121:"
+      ]
+    }
+  ]
+}

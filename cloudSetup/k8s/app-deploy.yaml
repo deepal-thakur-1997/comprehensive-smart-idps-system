@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-consumer-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-consumer
+  template:
+    metadata:
+      labels:
+        app: my-consumer
+      annotations:
+        instrumentation.opentelemetry.io/inject-python: "true"
+    spec:
+      containers:
+      - name: consumer
+        image: python:3.9-slim
+        command: ["sh", "-c", "pip install aiokafka requests && python /app/consumer.py"]
+        env:
+        - name: CALIB_PATH
+          value: "/app/calibration.json"
+        volumeMounts:
+        - name: script-volume
+          mountPath: /app
+        - name: calib-volume
+          mountPath: /app/calibration.json
+          subPath: calibration.json
+      volumes:
+      - name: script-volume
+        configMap:
+          name: consumer-script
+      - name: calib-volume
+        configMap:
+          name: orchestrator-calibration

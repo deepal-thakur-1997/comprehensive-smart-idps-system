@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-consumer-deployment
+  annotations:
+    sidecar.opentelemetry.io/inject: "true"
+    instrumentation.opentelemetry.io/inject-python: "true"
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-consumer
+  template:
+    metadata:
+      labels:
+        app: my-consumer
+    spec:
+      containers:
+      - name: consumer
+        image: python:3.11-slim
+        command: ["sh","-c","pip install aiokafka requests && python /app/consumer.py"]
+        env:
+        - name: BOOTSTRAP_SERVERS
+          value: "my-cluster-kafka-bootstrap.kafka.svc:9092"
+        - name: REQ_TOPIC
+          value: "request-topic"
+        - name: RES_TOPIC
+          value: "response-topic"
+        - name: MCP_URL
+          value: "http://mcp-service/sse"
+        - name: LLM_ENDPOINT
+          value: "http://llm-service:11434/api/generate"
+        - name: OLLAMA_MODEL
+          value: "llama3.2:3b"
+        - name: CALIB_PATH
+          value: "/app/calibration.json"
+        volumeMounts:
+        - name: script
+          mountPath: /app
+        - name: calibration
+          mountPath: /app/calibration.json
+          subPath: calibration.json
+      volumes:
+      - name: script
+        configMap:
+          name: consumer-script
+      - name: calibration
+        configMap:
+          name: orchestrator-calibration

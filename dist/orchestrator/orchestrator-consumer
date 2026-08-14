@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -e
+exec /usr/local/lib/orchestrator/venv/bin/python /usr/local/lib/orchestrator/consumer.py

@@ -1,0 +1,11 @@
+[Unit]
+Description=Rule Distributor
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/default/orchestrator
+ExecStart=/usr/local/bin/rule-distributor
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

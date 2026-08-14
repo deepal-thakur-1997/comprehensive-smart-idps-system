@@ -1,0 +1,6 @@
+apiVersion: milvus.io/v1beta1
+kind: Milvus
+metadata:
+  name: my-milvus
+spec:
+  mode: standalone

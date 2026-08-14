@@ -1,0 +1,11 @@
+[Unit]
+Description=Orchestrator Consumer
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/default/orchestrator
+ExecStart=/usr/local/bin/orchestrator-consumer
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
